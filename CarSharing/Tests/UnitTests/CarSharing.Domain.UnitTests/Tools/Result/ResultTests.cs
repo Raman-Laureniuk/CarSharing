@@ -173,8 +173,8 @@
             Assert.IsFalse  (result.IsSuccess);
             Assert.IsNotNull(result.Errors);
             Assert.AreEqual (1,                    result.Errors.Count);
-            Assert.AreEqual (ErrorType.Validation, result.Errors.ElementAt(0).ErrorType);
-            Assert.AreEqual ("TestValidation",     result.Errors.ElementAt(0).Message);
+            Assert.AreEqual (ErrorType.Validation, result.Errors.Single().ErrorType);
+            Assert.AreEqual ("TestValidation",     result.Errors.Single().Message);
         }
 
         [TestMethod]
@@ -264,8 +264,8 @@
             Assert.IsFalse  (result.IsSuccess);
             Assert.IsNotNull(result.Errors);
             Assert.AreEqual (1,                    result.Errors.Count);
-            Assert.AreEqual (ErrorType.Validation, result.Errors.ElementAt(0).ErrorType);
-            Assert.AreEqual ("TestValidation",     result.Errors.ElementAt(0).Message);
+            Assert.AreEqual (ErrorType.Validation, result.Errors.Single().ErrorType);
+            Assert.AreEqual ("TestValidation",     result.Errors.Single().Message);
         }
 
         [TestMethod]
