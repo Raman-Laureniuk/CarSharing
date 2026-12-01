@@ -33,7 +33,7 @@
             A.CallTo(() => decoratee        .ExecuteAsync(request))                        .MustHaveHappenedOnceExactly();
             A.CallTo(() => deactivateCommand.ExecuteAsync(A<DeactivateClientRequestDto>._)).MustNotHaveHappened();
             Assert.AreEqual(decorateeResult.IsSuccess,             result.IsSuccess);
-            Assert.AreEqual(decorateeResult.ErrorDetails?.Message, result.ErrorDetails?.Message);
+            Assert.AreEqual(decorateeResult.Errors?.Message, result.Errors?.Message);
         }
 
         [TestMethod]
@@ -61,7 +61,7 @@
             A.CallTo(() => decoratee.ExecuteAsync(request))                                .MustHaveHappenedOnceExactly();
             A.CallTo(() => deactivateCommand.ExecuteAsync(A<DeactivateClientRequestDto>._)).MustNotHaveHappened();
             Assert.AreEqual(decorateeResult.IsSuccess, result.IsSuccess);
-            Assert.AreEqual(decorateeResult.ErrorDetails?.Message, result.ErrorDetails?.Message);
+            Assert.AreEqual(decorateeResult.Errors?.Message, result.Errors?.Message);
         }
 
         [TestMethod]
@@ -91,7 +91,7 @@
             A.CallTo(() => decoratee.ExecuteAsync(request))                                                                        .MustHaveHappenedOnceExactly();
             A.CallTo(() => deactivateCommand.ExecuteAsync(A<DeactivateClientRequestDto>.That.Matches(x => x.ClientId == clientId))).MustHaveHappenedOnceExactly();
             Assert.AreEqual(decorateeResult.IsSuccess, result.IsSuccess);
-            Assert.AreEqual(decorateeResult.ErrorDetails?.Message, result.ErrorDetails?.Message);
+            Assert.AreEqual(decorateeResult.Errors?.Message, result.Errors?.Message);
         }
     }
 }

@@ -12,7 +12,7 @@
             ArgumentNullException.ThrowIfNull(result);
 
             return result.IsSuccess ? new OkResult()
-                                    : CreateObjectResult(result.ErrorDetails);
+                                    : CreateObjectResult(result.Errors);
         }
         
         public static ActionResult<TResponseMessage> ToActionResult<T, TResponseMessage>(this Result<T> result, Func<T, TResponseMessage> mapperFunc)
@@ -22,7 +22,7 @@
 
             return result.IsSuccess
                 ? new OkObjectResult(mapperFunc(result.Value))
-                : CreateObjectResult(result.ErrorDetails);
+                : CreateObjectResult(result.Errors);
         }
 
         private static ObjectResult CreateObjectResult(ErrorDetails errorDetails)
