@@ -17,8 +17,8 @@
         [TestMethod]
         public void Constructor_IsSuccessTrue_ErrorCollectionHasValue_ArgumentException()
         {
-            Assert.Throws<ArgumentException>(() => new ResultTest(true, []                                                ));
-            Assert.Throws<ArgumentException>(() => new ResultTest(true, [ new ErrorDetails(ErrorType.Validation, "Test") ]));
+            Assert.Throws<ArgumentException>(() => new ResultTest(true, []                                                          ));
+            Assert.Throws<ArgumentException>(() => new ResultTest(true, [ new ErrorDetails(ErrorType.Validation, "TestValidation") ]));
         }
 
         [TestMethod]
@@ -62,7 +62,7 @@
         [TestMethod]
         public void Constructor_IsSuccessFalse_ErrorCollectionHasOneValue_ResultCreated()
         {
-            IReadOnlyCollection<ErrorDetails> errors = [ new ErrorDetails(ErrorType.Validation, "Test") ];
+            IReadOnlyCollection<ErrorDetails> errors = [ new ErrorDetails(ErrorType.Validation, "TestValidation") ];
 
             Result result = new ResultTest(false, errors);
 
@@ -71,7 +71,7 @@
             Assert.IsNotNull(result.Errors);
             Assert.AreEqual (1,                    result.Errors.Count);
             Assert.AreEqual (ErrorType.Validation, result.Errors.Single().ErrorType);
-            Assert.AreEqual ("Test",               result.Errors.Single().Message);
+            Assert.AreEqual ("TestValidation",     result.Errors.Single().Message);
         }
 
         [TestMethod]
@@ -113,30 +113,30 @@
 
         #region Error
 
-        #region Single ErrorDetails Param
+        #region Single Error Param
 
         [TestMethod]
-        public void Static_Error_NullErrorDetails_ArgmentException()
+        public void Static_Error_NullError_ArgmentException()
         {
             Assert.Throws<ArgumentException>(() => Result.Error((ErrorDetails)null));
         }
 
         [TestMethod]
-        public void Static_Error_ErrorDetails_ResultCreated()
+        public void Static_Error_ErrorHasValue_ResultCreated()
         {
-            Result result = Result.Error(new ErrorDetails(ErrorType.Validation, "Test"));
+            Result result = Result.Error(new ErrorDetails(ErrorType.Validation, "TestValidation"));
 
             Assert.IsNotNull(result);
             Assert.IsFalse  (result.IsSuccess);
             Assert.IsNotNull(result.Errors);
             Assert.AreEqual (1,                    result.Errors.Count);
             Assert.AreEqual (ErrorType.Validation, result.Errors.Single().ErrorType);
-            Assert.AreEqual ("Test",               result.Errors.Single().Message);
+            Assert.AreEqual ("TestValidation",     result.Errors.Single().Message);
         }
 
-        #endregion Single ErrorDetails Param
+        #endregion Single Error Param
 
-        #region ErrorDetails Collecction
+        #region Errors Collection
 
         [TestMethod]
         public void Static_Error_NullErrorCollection_ArgumentException()
@@ -194,7 +194,7 @@
             Assert.AreEqual ("TestConflict",       result.Errors.ElementAt(1).Message);
         }
 
-        #endregion ErrorDetails Collection
+        #endregion Errors Collection
 
         #endregion Error
 
@@ -204,7 +204,7 @@
 
         #region Error
 
-        #region Single ErrorDetails Param
+        #region Single Error Param
         
         [TestMethod]
         public void Implicit_Error_NullErrorDetails_ArgumentException()
@@ -213,21 +213,21 @@
         }
 
         [TestMethod]
-        public void Implicit_Error_ErrorDetails_ResultCreated()
+        public void Implicit_Error_ErrorHasValue_ResultCreated()
         {
-            Result result = new ErrorDetails(ErrorType.Validation, "Test");
+            Result result = new ErrorDetails(ErrorType.Validation, "TestValidation");
 
             Assert.IsNotNull(result);
             Assert.IsFalse  (result.IsSuccess);
             Assert.IsNotNull(result.Errors);
             Assert.AreEqual (1,                    result.Errors.Count);
             Assert.AreEqual (ErrorType.Validation, result.Errors.Single().ErrorType);
-            Assert.AreEqual ("Test",               result.Errors.Single().Message);
+            Assert.AreEqual ("TestValidation",     result.Errors.Single().Message);
         }
 
-        #endregion Single ErrorDetails Param
+        #endregion Single Error Param
 
-        #region ErrorDetails List
+        #region Errors List
 
         [TestMethod]
         public void Implicit_Error_NullErrorList_ArgumentException()
@@ -285,7 +285,7 @@
             Assert.AreEqual ("TestConflict",       result.Errors.ElementAt(1).Message);
         }
 
-        #endregion ErrorDetails List
+        #endregion Errors List
 
         #endregion Error
 
