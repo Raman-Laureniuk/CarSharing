@@ -60,7 +60,7 @@
         }
 
         [TestMethod]
-        public void Constructor_IsSuccessFalse_ErrorCollectionHasOneValue_ResultCreated()
+        public void Constructor_IsSuccessFalse_ErrorCollectionHasSingleValue_ResultCreated()
         {
             IReadOnlyCollection<ErrorDetails> errors = [ new ErrorDetails(ErrorType.Validation, "TestValidation") ];
 
@@ -163,7 +163,7 @@
         }
 
         [TestMethod]
-        public void Static_Error_ErrorCollectionHasOneValue_ResultCreated()
+        public void Static_Error_ErrorCollectionHasSingleValue_ResultCreated()
         {
             IReadOnlyCollection<ErrorDetails> errors = [ new ErrorDetails(ErrorType.Validation, "TestValidation") ];
 
@@ -254,7 +254,7 @@
         }
 
         [TestMethod]
-        public void Implicit_Error_ErrorListHasOneValue_ResultCreated()
+        public void Implicit_Error_ErrorListHasSingleValue_ResultCreated()
         {
             List<ErrorDetails> errors = [ new ErrorDetails(ErrorType.Validation, "TestValidation") ];
 
