@@ -1,6 +1,7 @@
 ﻿namespace CarSharing.Domain.UnitTests.Commands.Client.Decorators
 {
     using System;
+    using System.Linq;
     using System.Threading.Tasks;
     using CarSharing.Domain.Commands.Client;
     using CarSharing.Domain.Commands.Client.Impl.Decorators;
@@ -32,8 +33,9 @@
             // Assert
             A.CallTo(() => decoratee        .ExecuteAsync(request))                        .MustHaveHappenedOnceExactly();
             A.CallTo(() => deactivateCommand.ExecuteAsync(A<DeactivateClientRequestDto>._)).MustNotHaveHappened();
-            Assert.AreEqual(decorateeResult.IsSuccess,             result.IsSuccess);
-            Assert.AreEqual(decorateeResult.Errors?.Message, result.Errors?.Message);
+
+            Assert          .AreEqual(decorateeResult.IsSuccess,       result.IsSuccess      );
+            CollectionAssert.AreEqual(decorateeResult.Errors.ToList(), result.Errors.ToList());
         }
 
         [TestMethod]
@@ -60,8 +62,9 @@
             // Assert
             A.CallTo(() => decoratee.ExecuteAsync(request))                                .MustHaveHappenedOnceExactly();
             A.CallTo(() => deactivateCommand.ExecuteAsync(A<DeactivateClientRequestDto>._)).MustNotHaveHappened();
-            Assert.AreEqual(decorateeResult.IsSuccess, result.IsSuccess);
-            Assert.AreEqual(decorateeResult.Errors?.Message, result.Errors?.Message);
+
+            Assert          .AreEqual(decorateeResult.IsSuccess,       result.IsSuccess      );
+            CollectionAssert.AreEqual(decorateeResult.Errors.ToList(), result.Errors.ToList());
         }
 
         [TestMethod]
@@ -90,8 +93,9 @@
             // Assert
             A.CallTo(() => decoratee.ExecuteAsync(request))                                                                        .MustHaveHappenedOnceExactly();
             A.CallTo(() => deactivateCommand.ExecuteAsync(A<DeactivateClientRequestDto>.That.Matches(x => x.ClientId == clientId))).MustHaveHappenedOnceExactly();
-            Assert.AreEqual(decorateeResult.IsSuccess, result.IsSuccess);
-            Assert.AreEqual(decorateeResult.Errors?.Message, result.Errors?.Message);
+
+            Assert          .AreEqual(decorateeResult.IsSuccess,       result.IsSuccess      );
+            CollectionAssert.AreEqual(decorateeResult.Errors.ToList(), result.Errors.ToList());
         }
     }
 }
