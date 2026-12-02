@@ -3,9 +3,9 @@
     using System.Collections.Generic;
     using CarSharing.Domain.Tools.Result;
 
-    internal class ResultTest : Result
+    internal class ResultTestClass : Result
     {
-        public ResultTest(bool isSuccess, IReadOnlyCollection<ErrorDetails> errors)
+        public ResultTestClass(bool isSuccess, IReadOnlyCollection<ErrorDetails> errors)
             : base(isSuccess, errors)
         {
         }

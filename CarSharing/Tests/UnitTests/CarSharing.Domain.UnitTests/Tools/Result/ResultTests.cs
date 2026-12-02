@@ -17,14 +17,14 @@
         [TestMethod]
         public void Constructor_IsSuccessTrue_ErrorCollectionHasValue_ArgumentException()
         {
-            Assert.Throws<ArgumentException>(() => new ResultTest(true, []                                                          ));
-            Assert.Throws<ArgumentException>(() => new ResultTest(true, [ new ErrorDetails(ErrorType.Validation, "TestValidation") ]));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(true, []                                                          ));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(true, [ new ErrorDetails(ErrorType.Validation, "TestValidation") ]));
         }
 
         [TestMethod]
         public void Constructor_IsSuccessTrue_ErrorCollectionNull_ResultCreated()
         {
-            Result result = new ResultTest(true, null);
+            Result result = new ResultTestClass(true, null);
 
             Assert.IsNotNull(result);
             Assert.IsTrue   (result.IsSuccess);
@@ -38,13 +38,13 @@
         [TestMethod]
         public void Constructor_IsSuccessFalse_ErrorCollectionNull_ArgumentException()
         {
-            Assert.Throws<ArgumentException>(() => new ResultTest(false, null));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(false, null));
         }
 
         [TestMethod]
         public void Constructor_IsSuccessFalse_ErrorCollectionEmpty_ArgumentException()
         {
-            Assert.Throws<ArgumentException>(() => new ResultTest(false, []));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(false, []));
         }
 
         [TestMethod]
@@ -53,10 +53,10 @@
             ErrorDetails error1 = new ErrorDetails(ErrorType.Validation, "Test1");
             ErrorDetails error2 = new ErrorDetails(ErrorType.Validation, "Test2");
 
-            Assert.Throws<ArgumentException>(() => new ResultTest(false, [ null                   ]));
-            Assert.Throws<ArgumentException>(() => new ResultTest(false, [ null,   error1         ]));
-            Assert.Throws<ArgumentException>(() => new ResultTest(false, [ error1, null           ]));
-            Assert.Throws<ArgumentException>(() => new ResultTest(false, [ error1, null  , error2 ]));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(false, [ null                   ]));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(false, [ null,   error1         ]));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(false, [ error1, null           ]));
+            Assert.Throws<ArgumentException>(() => new ResultTestClass(false, [ error1, null  , error2 ]));
         }
 
         [TestMethod]
@@ -64,7 +64,7 @@
         {
             IReadOnlyCollection<ErrorDetails> errors = [ new ErrorDetails(ErrorType.Validation, "TestValidation") ];
 
-            Result result = new ResultTest(false, errors);
+            Result result = new ResultTestClass(false, errors);
 
             Assert.IsNotNull(result);
             Assert.IsFalse  (result.IsSuccess);
@@ -79,7 +79,7 @@
         {
             IReadOnlyCollection<ErrorDetails> errors = [ new ErrorDetails(ErrorType.Validation, "TestValidation"), new ErrorDetails(ErrorType.Conflict, "TestConflict") ];
             
-            Result result = new ResultTest(false, errors);
+            Result result = new ResultTestClass(false, errors);
 
             Assert.IsNotNull(result);
             Assert.IsFalse  (result.IsSuccess);
