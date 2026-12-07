@@ -8,7 +8,7 @@
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
     [TestClass]
-    public class ValueResultTests
+    public class ResultGenericTests
     {
         #region Static Creation
 
