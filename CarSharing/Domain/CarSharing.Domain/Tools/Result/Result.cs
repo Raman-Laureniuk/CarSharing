@@ -13,7 +13,8 @@
         {
             Validate(isSuccess, errors);
 
-            Errors = errors;
+            IsSuccess = isSuccess;
+            Errors    = errors;
         }
 
         private static void Validate(bool isSuccess, IReadOnlyCollection<ErrorDetails> errors)
