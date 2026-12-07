@@ -94,8 +94,8 @@
             A.CallTo(() => decoratee.ExecuteAsync(request))                                                                        .MustHaveHappenedOnceExactly();
             A.CallTo(() => deactivateCommand.ExecuteAsync(A<DeactivateClientRequestDto>.That.Matches(x => x.ClientId == clientId))).MustHaveHappenedOnceExactly();
 
-            Assert          .AreEqual(decorateeResult.IsSuccess,       result.IsSuccess      );
-            CollectionAssert.AreEqual(decorateeResult.Errors.ToList(), result.Errors.ToList());
+            Assert          .AreEqual(decorateeResult.IsSuccess,        result.IsSuccess      );
+            CollectionAssert.AreEqual(decorateeResult.Errors?.ToList(), result.Errors?.ToList());
         }
     }
 }

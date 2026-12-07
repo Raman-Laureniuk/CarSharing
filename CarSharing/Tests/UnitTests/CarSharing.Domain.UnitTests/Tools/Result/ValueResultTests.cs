@@ -129,7 +129,7 @@
         [TestMethod]
         public void Implicit_Success_NullValue_ResultCreated()
         {
-            Result<object> result = null;
+            Result<object> result = (object)null;
 
             Assert.IsNotNull(result);
             Assert.IsTrue   (result.IsSuccess);
